@@ -2,9 +2,38 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/web-scraping-cluster/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/web-scraping-cluster/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Синхронний SSRF-безпечний парсер HTML-метаданих та дедуплікований пакетний обхідник URL на **FastAPI** (`scraper_cluster/api.py`).
 
+## Ключові особливості
+
+- **Чітка структура на Python** — основні компоненти зосереджені в `.ruff_cache/ (0.17.5, CACHEDIR.TAG)`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
+- **HTTP API** — надає `3` маршрутів, зокрема `GET /health`.
+
 ---
+
+## Архітектура
+
+```mermaid
+flowchart LR
+    CLI[Клієнт / HTTP] --> API[FastAPI / Точка входу]
+    API --> SVC[Основна логіка та сховище]
+```
+
+## Структура проєкту
+
+```text
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+Dockerfile
+docker-compose.yml
+pyproject.toml
+requirements.txt
+scraper_cluster/ (__init__.py, api.py, crawler.py)
+tests/ (test_scraper.py)
+```
 
 ## Швидкий старт
 
@@ -19,10 +48,15 @@ uvicorn scraper_cluster.api:app --host 0.0.0.0 --port 8000
 docker compose up --build
 ```
 
-## Тестування та лінтинг
+## Ендпоїнти API
+
+- `GET /health`
+- `GET /api/v1/scrape`
+- `POST /api/v1/crawl/batch`
+
+## Тестування
 
 ```bash
-pip install -r requirements.txt pytest ruff httpx
 ruff check .
 pytest -v tests/
 ```
